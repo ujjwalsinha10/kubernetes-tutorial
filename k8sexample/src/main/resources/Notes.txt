@@ -1,0 +1,41 @@
+K8s commands:
+
+1. minikube start
+minikube status
+kubectl apply -f k8s-deployment.yaml
+kubectl apply -f k8s-service.yaml
+kubectl get pods
+kubectl get nodes -o wide      ## to get the node ip
+minikube ip
+minikube service springboot-k8s-service
+
+minikube dashboard
+minikube stop
+kubectl delete service <service-name>
+
+
+Commands:
+
+minikube start --driver=docker
+minikube status
+kubectl cluster-info
+kubectl get node
+minikube docker-env -> to point it to local docker environment
+docker build -t springboot-k8s-example:1.0 .
+
+kubectl create deployment spring-boot-k8s --image=springboot-k8s-example:1.0 --port=8080
+kubectl get deployment
+kubectl describe deployment spring-boot-k8s
+kubectl get pods
+
+kubectl expose deployment spring-boot-k8s --type=NodePort
+kubectl get service
+minikube service spring-boot-k8s --url
+minikube dashboard
+
+
+kubectl delete service spring-boot-k8s
+kubectl delete deployment spring-boot-k8s
+
+minikube stop
+minikube delete

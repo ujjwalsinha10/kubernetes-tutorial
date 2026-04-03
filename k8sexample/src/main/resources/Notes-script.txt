@@ -1,0 +1,16 @@
+minikube start
+minikube start --driver=hyperkit
+eval $(minikube docker-env)
+kubectl apply -f k8s-deployment.yaml
+
+kubectl apply -f k8s-service.yaml
+kubectl get svc
+
+kubectl get nodes -o wide > INTERNAL-IP
+
+Since the service is of type NodePort -> so Node Ip + Node Port+ {basepath}
+
+minikube ip ~~ Node Ip
+
+
+
